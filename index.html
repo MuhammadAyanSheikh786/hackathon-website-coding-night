@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChillZone - Connect with Friends</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login/Signup Section -->
+    <section id="auth-section" class="auth-section">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo">
+                        <i class="fas fa-comments"></i>
+                        <h1>ChillZone</h1>
+                    </div>
+                    <p>Connect and chat with your friends</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="signup">Sign Up</button>
+                </div>
+                
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <input type="text" id="login-username" placeholder="Username or Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Log In</button>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" id="switch-to-signup">Sign up</a></p>
+                    </div>
+                </form>
+                
+                <form id="signup-form" class="auth-form">
+                    <div class="form-group">
+                        <input type="text" id="signup-name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="signup-username" placeholder="Username" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="signup-email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" id="switch-to-login">Log in</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main App Section -->
+    <section id="app-section" class="app-section hidden">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-comments"></i>
+                        <span>ChillZone</span>
+                    </div>
+                    
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search friends and posts...">
+                    </div>
+                    
+                    <div class="header-icons">
+                        <button class="icon-btn" id="home-btn" title="Home">
+                            <i class="fas fa-home"></i>
+                        </button>
+                        <button class="icon-btn" id="messages-btn" title="Messages">
+                            <i class="fas fa-comment-dots"></i>
+                            <span class="notification-badge hidden" id="message-notification">0</span>
+                        </button>
+                        <button class="icon-btn" id="groups-btn" title="Groups">
+                            <i class="fas fa-users"></i>
+                            <span class="notification-badge hidden" id="group-notification">0</span>
+                        </button>
+                        <button class="icon-btn" id="create-btn" title="Create Post">
+                            <i class="fas fa-plus-square"></i>
+                        </button>
+                        <button class="icon-btn" id="notifications-btn" title="Notifications">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge hidden" id="notification-badge">0</span>
+                        </button>
+                        <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                            <i class="fas fa-moon" id="theme-icon"></i>
+                        </button>
+                        <div class="user-menu">
+                            <button class="user-btn" id="user-menu-btn">
+                                <img id="user-avatar-img" src="" alt="Profile" class="user-avatar-img hidden">
+                                <div class="user-avatar-small" id="user-avatar">U</div>
+                            </button>
+                            <div class="dropdown-menu hidden" id="user-dropdown">
+                                <div class="dropdown-item" id="profile-btn">
+                                    <i class="fas fa-user"></i>
+                                    <span>My Profile</span>
+                                </div>
+                                <div class="dropdown-item" id="create-story-btn">
+                                    <i class="fas fa-circle-plus"></i>
+                                    <span>Create Story</span>
+                                </div>
+                                <div class="dropdown-item" id="create-group-btn">
+                                    <i class="fas fa-users"></i>
+                                    <span>Create Group</span>
+                                </div>
+                                <div class="dropdown-item" id="logout-btn">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span>Log Out</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <div class="container main-container">
+                <!-- Stories Section -->
+                <section class="stories-section">
+                    <div class="stories-container">
+                        <div class="story add-story" id="add-story-btn">
+                            <div class="story-avatar">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <span>Your Story</span>
+                        </div>
+                        <!-- Stories will be dynamically added -->
+                    </div>
+                </section>
+
+                <!-- Create Post Modal -->
+                <div id="create-modal" class="modal hidden">
+                    <div class="modal-content create-modal">
+                        <div class="modal-header">
+                            <h3>Create Post</h3>
+                            <button class="close-btn" id="close-create-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="post-form">
+                                <div class="form-group">
+                                    <textarea id="post-content" placeholder="What's happening?" required></textarea>
+                                </div>
+                                
+                                <!-- Media Upload Section -->
+                                <div class="media-upload-section">
+                                    <div class="upload-options">
+                                        <button type="button" class="upload-option-btn" data-type="image">
+                                            <i class="fas fa-image"></i>
+                                            <span>Photo</span>
+                                        </button>
+                                        <button type="button" class="upload-option-btn" data-type="video">
+                                            <i class="fas fa-video"></i>
+                                            <span>Video</span>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="upload-placeholder hidden" id="upload-placeholder">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Choose file from device</p>
+                                        <span>or drag and drop</span>
+                                    </div>
+                                    <input type="file" id="media-upload" accept="image/*,video/*" class="hidden">
+                                    <div class="media-preview hidden" id="media-preview">
+                                        <img id="preview-media" src="" alt="Preview">
+                                        <video id="preview-video" controls class="hidden"></video>
+                                        <button type="button" class="remove-media-btn" id="remove-media">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="post-actions">
+                                    <div class="emoji-picker">
+                                        <button type="button" class="emoji-btn" data-emoji="😊">😊</button>
+                                        <button type="button" class="emoji-btn" data-emoji="😂">😂</button>
+                                        <button type="button" class="emoji-btn" data-emoji="❤️">❤️</button>
+                                        <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
+                                    </div>
+                                    <button type="submit" class="btn-primary">Share</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Story Modal -->
+                <div id="story-modal" class="modal hidden">
+                    <div class="modal-content story-modal">
+                        <div class="modal-header">
+                            <h3>Create Story</h3>
+                            <button class="close-btn" id="close-story-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="story-form">
+                                <div class="form-group">
+                                    <textarea id="story-content" placeholder="What's your story?" maxlength="100"></textarea>
+                                    <div class="char-count">0/100</div>
+                                </div>
+                                
+                                <div class="media-upload-section">
+                                    <div class="upload-options">
+                                        <button type="button" class="upload-option-btn" data-type="image">
+                                            <i class="fas fa-image"></i>
+                                            <span>Photo</span>
+                                        </button>
+                                        <button type="button" class="upload-option-btn" data-type="video">
+                                            <i class="fas fa-video"></i>
+                                            <span>Video</span>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="upload-placeholder" id="story-upload-placeholder">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Add to your story</p>
+                                        <span>Photos and videos</span>
+                                    </div>
+                                    <input type="file" id="story-media-upload" accept="image/*,video/*" class="hidden">
+                                    <div class="media-preview hidden" id="story-media-preview">
+                                        <img id="story-preview-media" src="" alt="Preview">
+                                        <video id="story-preview-video" controls class="hidden"></video>
+                                        <button type="button" class="remove-media-btn" id="remove-story-media">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="modal-actions">
+                                    <button type="submit" class="btn-primary">Add to Story</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story View Modal -->
+                <div id="story-view-modal" class="modal hidden">
+                    <div class="story-viewer">
+                        <div class="story-header">
+                            <div class="story-user">
+                                <img id="story-view-avatar-img" src="" alt="Avatar" class="user-avatar-img hidden">
+                                <div class="user-avatar" id="story-view-avatar">U</div>
+                                <div class="user-details">
+                                    <h4 id="story-view-username">Username</h4>
+                                    <div class="post-time" id="story-view-time">2h ago</div>
+                                </div>
+                            </div>
+                            <button class="close-btn" id="close-story-view">&times;</button>
+                        </div>
+                        <div class="story-content">
+                            <img id="story-view-image" src="" alt="Story" class="hidden">
+                            <video id="story-view-video" controls class="hidden"></video>
+                            <div class="story-text" id="story-view-text"></div>
+                        </div>
+                        <div class="story-reply">
+                            <input type="text" id="story-reply-input" placeholder="Send message...">
+                            <button class="reply-btn" id="send-story-reply">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Modal -->
+                <div id="messages-modal" class="modal hidden">
+                    <div class="modal-content messages-modal">
+                        <div class="modal-header">
+                            <h3>Messages</h3>
+                            <button class="close-btn" id="close-messages-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="messages-container">
+                                <div class="friends-list">
+                                    <h4>Friends</h4>
+                                    <div class="friends-container" id="friends-container">
+                                        <!-- Friends will be added here -->
+                                    </div>
+                                </div>
+                                <div class="chat-container hidden" id="chat-container">
+                                    <div class="chat-header">
+                                        <div class="chat-user">
+                                            <img id="chat-user-avatar-img" src="" alt="Avatar" class="user-avatar-img hidden">
+                                            <div class="user-avatar" id="chat-user-avatar">U</div>
+                                            <div class="user-details">
+                                                <h4 id="chat-username">Friend Name</h4>
+                                                <div class="status">Online</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="messages-list" id="messages-list">
+                                        <!-- Messages will be added here -->
+                                    </div>
+                                    <div class="message-input">
+                                        <input type="text" id="message-input" placeholder="Type a message...">
+                                        <button class="send-btn" id="send-message">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="no-chat-selected" id="no-chat-selected">
+                                    <i class="fas fa-comments"></i>
+                                    <h4>Select a friend to chat</h4>
+                                    <p>Choose from your friends list to start conversation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Groups Modal -->
+                <div id="groups-modal" class="modal hidden">
+                    <div class="modal-content groups-modal">
+                        <div class="modal-header">
+                            <h3>Groups</h3>
+                            <button class="close-btn" id="close-groups-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="groups-container">
+                                <div class="groups-list">
+                                    <div class="groups-header">
+                                        <h4>Your Groups</h4>
+                                        <button class="btn-primary" id="create-group-modal-btn">Create Group</button>
+                                    </div>
+                                    <div class="groups-grid" id="groups-grid">
+                                        <!-- Groups will be added here -->
+                                    </div>
+                                </div>
+                                <div class="group-chat-container hidden" id="group-chat-container">
+                                    <div class="group-chat-header">
+                                        <div class="group-info">
+                                            <div class="group-avatar" id="group-chat-avatar">G</div>
+                                            <div class="group-details">
+                                                <h4 id="group-chat-name">Group Name</h4>
+                                                <div class="group-members" id="group-chat-members">5 members</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="group-messages-list" id="group-messages-list">
+                                        <!-- Group messages will be added here -->
+                                    </div>
+                                    <div class="group-message-input">
+                                        <input type="text" id="group-message-input" placeholder="Type a message...">
+                                        <button class="send-btn" id="send-group-message">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Group Modal -->
+                <div id="create-group-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Create New Group</h3>
+                            <button class="close-btn" id="close-create-group-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="create-group-form">
+                                <div class="form-group">
+                                    <input type="text" id="group-name" placeholder="Group Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <textarea id="group-description" placeholder="Group Description"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Select Friends to Add:</label>
+                                    <div class="friends-selection" id="friends-selection">
+                                        <!-- Friends checkboxes will be added here -->
+                                    </div>
+                                </div>
+                                <div class="modal-actions">
+                                    <button type="button" id="cancel-create-group" class="btn-secondary">Cancel</button>
+                                    <button type="submit" class="btn-primary">Create Group</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Modal -->
+                <div id="notifications-modal" class="modal hidden">
+                    <div class="modal-content notifications-modal">
+                        <div class="modal-header">
+                            <h3>Notifications</h3>
+                            <button class="close-btn" id="close-notifications-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="notifications-list" id="notifications-list">
+                                <!-- Notifications will be added here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Modal -->
+                <div id="profile-modal" class="modal hidden">
+                    <div class="modal-content profile-modal">
+                        <div class="modal-header">
+                            <h3>My Profile</h3>
+                            <button class="close-btn" id="close-profile-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="profile-header">
+                                <div class="profile-avatar-section">
+                                    <div class="profile-avatar-container">
+                                        <img id="profile-avatar-img" src="" alt="Profile" class="profile-avatar">
+                                        <button class="change-avatar-btn" id="change-avatar-btn">
+                                            <i class="fas fa-camera"></i>
+                                        </button>
+                                    </div>
+                                    <input type="file" id="avatar-upload" accept="image/*" class="hidden">
+                                </div>
+                                <div class="profile-info">
+                                    <h2 id="profile-name">User Name</h2>
+                                    <p id="profile-username">@username</p>
+                                    <div class="profile-stats">
+                                        <div class="stat">
+                                            <span class="stat-number" id="posts-count">0</span>
+                                            <span class="stat-label">Posts</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-number" id="friends-count">0</span>
+                                            <span class="stat-label">Friends</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-number" id="groups-count">0</span>
+                                            <span class="stat-label">Groups</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-bio-section">
+                                <h4>Bio</h4>
+                                <div class="bio-content">
+                                    <p id="profile-bio">No bio yet. Click to edit.</p>
+                                    <button class="edit-bio-btn" id="edit-bio-btn">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                                <div class="bio-edit hidden" id="bio-edit">
+                                    <textarea id="bio-input" maxlength="150"></textarea>
+                                    <div class="bio-actions">
+                                        <button class="btn-secondary" id="cancel-bio">Cancel</button>
+                                        <button class="btn-primary" id="save-bio">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-posts-section">
+                                <h4>My Posts</h4>
+                                <div class="profile-posts" id="profile-posts">
+                                    <!-- User's posts will be added here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Posts Feed -->
+                <section class="posts-feed" id="posts-container">
+                    <!-- Posts will be dynamically added here -->
+                    <div class="no-posts" id="no-posts">
+                        <i class="fas fa-images"></i>
+                        <h3>No posts yet</h3>
+                        <p>Share your first moment!</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </section>
+
+    <!-- Edit Post Modal -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Post</h3>
+                <button id="close-edit-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-post-form">
+                    <div class="form-group">
+                        <textarea id="edit-post-content" required></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-edit" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
